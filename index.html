@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENITH — Manual de Atendimento Apple</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --red: #E5251A;
+  --red-soft: rgba(229,37,26,0.08);
+  --black: #0A0A0A;
+  --off: #111111;
+  --card: #161616;
+  --line: rgba(255,255,255,0.07);
+  --line-strong: rgba(255,255,255,0.12);
+  --white: #FFFFFF;
+  --off-white: #F0EEE9;
+  --gray: #9A9A9A;
+  --gray-dim: #555555;
+  --green: #25D366;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* ── NAV ── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 56px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s, border-color 0.4s;
+  border-bottom: 1px solid transparent;
+}
+.nav.stuck {
+  background: rgba(10,10,10,0.96);
+  border-color: var(--line);
+  backdrop-filter: blur(16px);
+}
+.nav-logo {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.nav-logo b { color: var(--red); font-weight: 800; }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 120px 56px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.1s ease forwards;
+}
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--red);
+}
+.hero-h1 {
+  font-size: clamp(56px, 9vw, 140px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  max-width: 900px;
+}
+.hero-h1 .line {
+  display: block;
+  overflow: hidden;
+}
+.hero-h1 .line span {
+  display: block;
+  opacity: 0;
+  transform: translateY(100%);
+}
+.hero-h1 .line:nth-child(1) span { animation: slideUp 1s 0.3s cubic-bezier(0.16,1,0.3,1) forwards; }
+.hero-h1 .line:nth-child(2) span { animation: slideUp 1s 0.45s cubic-bezier(0.16,1,0.3,1) forwards; color: var(--red); }
+.hero-h1 .line:nth-child(3) span { animation: slideUp 1s 0.6s cubic-bezier(0.16,1,0.3,1) forwards; -webkit-text-stroke: 1px rgba(255,255,255,0.3); color: transparent; }
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 80px;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s ease forwards;
+}
+.hero-desc {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--gray);
+  line-height: 1.7;
+  max-width: 400px;
+}
+.hero-desc strong { color: var(--white); font-weight: 500; }
+.hero-stats {
+  display: flex;
+  gap: 56px;
+}
+.stat { text-align: right; }
+.stat-n {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-n em { color: var(--red); font-style: normal; }
+.stat-l {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+  margin-top: 4px;
+}
+
+/* ── SECTION WRAPPER ── */
+.section { padding: 100px 56px; }
+.section + .section { border-top: 1px solid var(--line); }
+
+.s-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+.s-title {
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.s-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--gray);
+  line-height: 1.75;
+  max-width: 480px;
+}
+
+/* ── PRINCIPLES ── */
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 64px;
+}
+.p-card {
+  background: var(--black);
+  padding: 40px 28px;
+  position: relative;
+  transition: background 0.3s;
+}
+.p-card:hover { background: var(--off); }
+.p-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.p-card:hover::after { transform: scaleX(1); }
+.p-n {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gray-dim);
+  margin-bottom: 20px;
+}
+.p-name {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.p-text {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ── ERRORS ── */
+.err-wrap {
+  margin-top: 40px;
+  border: 1px solid rgba(229,37,26,0.15);
+  background: rgba(229,37,26,0.03);
+  padding: 36px 40px;
+}
+.err-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 24px;
+}
+.err-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.err-item {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.err-item::before { content: '—'; color: var(--red); font-weight: 700; }
+
+/* ── FLOW TABLE ── */
+.flow-table {
+  margin-top: 64px;
+  border: 1px solid var(--line);
+}
+.flow-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.flow-row:last-child { border-bottom: none; }
+.flow-row.span2 { grid-template-columns: 64px 1fr; }
+.flow-idx {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--red);
+}
+.flow-cell {
+  padding: 36px 40px;
+  border-right: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.flow-cell:last-child { border-right: none; }
+.flow-cell:hover { background: var(--off); }
+.flow-cell-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.flow-cell-text {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray);
+  line-height: 1.75;
+}
+.flow-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 1px solid rgba(229,37,26,0.25);
+  padding: 3px 10px;
+}
+
+/* ── SCRIPTS — CHAT UI ── */
+.scripts-section { background: var(--off); }
+
+.tab-row {
+  display: flex;
+  gap: 0;
+  margin: 48px 0 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 14px 24px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  margin-bottom: -1px;
+}
+.tab-btn.on {
+  color: var(--white);
+  border-bottom-color: var(--red);
+}
+
+.tab-pane { display: none; padding-top: 40px; }
+.tab-pane.on { display: block; }
+
+/* ─ CHAT WINDOW ─ */
+.chat-window {
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 560px;
+}
+.chat-header {
+  background: var(--card);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+.chat-header-info { flex: 1; }
+.chat-header-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+.chat-header-status {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chat-header-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  display: block;
+}
+.chat-body {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 200px;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+}
+.msg.them { align-self: flex-start; }
+.msg.us { align-self: flex-end; }
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.msg.them .bubble {
+  background: var(--card);
+  color: var(--white);
+  border-bottom-left-radius: 4px;
+}
+.msg.us .bubble {
+  background: var(--red);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.msg-time {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--gray-dim);
+  margin-top: 4px;
+  padding: 0 4px;
+}
+.msg.us .msg-time { text-align: right; }
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--card);
+  border-radius: 16px;
+  border-bottom-left-radius: 4px;
+  width: fit-content;
+  align-self: flex-start;
+}
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gray-dim);
+  animation: typingPulse 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingPulse {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.script-note-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray-dim);
+  margin-top: 12px;
+  padding: 0 4px;
+  font-style: italic;
+}
+
+/* Chat grid */
+.chat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.chat-grid .chat-window { max-width: 100%; }
+
+/* ── OBJECTIONS ── */
+.obj-list {
+  margin-top: 64px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.obj-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.obj-row:last-child { border-bottom: none; }
+.obj-row:hover { background: var(--off); }
+.obj-q {
+  padding: 32px 40px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.obj-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+  margin-bottom: 10px;
+}
+.obj-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray);
+  font-style: italic;
+  line-height: 1.4;
+}
+.obj-a {
+  padding: 32px 40px;
+  display: flex;
+  align-items: center;
+}
+.obj-a-text {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.8;
+}
+
+/* ── FOLLOW-UP ── */
+.fu-section { background: var(--off); }
+.fu-grid {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--line);
+}
+.fu-item {
+  background: var(--off);
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  transition: background 0.2s;
+}
+.fu-item:hover { background: var(--card); }
+.fu-day {
+  border-right: 1px solid var(--line);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.fu-day-n {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--gray-dim);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.fu-item:hover .fu-day-n { color: var(--red); }
+.fu-day-l {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-dim);
+  margin-top: 4px;
+}
+.fu-content { padding: 36px 48px; display: flex; align-items: center; }
+.fu-inner { width: 100%; }
+.fu-scenario {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+/* Follow-up chat */
+.fu-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fu-tip {
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--gray-dim);
+  font-style: italic;
+}
+
+/* ── TONE ── */
+.tone-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 64px;
+}
+.tone-col {}
+.tone-col-head {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.tone-col-head.yes { color: #4CAF50; }
+.tone-col-head.no { color: var(--red); }
+.tone-items { display: flex; flex-direction: column; gap: 2px; }
+.tone-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray);
+  padding: 12px 16px;
+  background: var(--off);
+  border: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.tone-item:hover { background: var(--card); }
+.t-ico { flex-shrink: 0; font-weight: 700; font-size: 11px; }
+.yes-col .t-ico { color: #4CAF50; }
+.no-col .t-ico { color: var(--red); }
+
+/* ── LABELS ── */
+.lbl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 64px;
+}
+.lbl-item {
+  background: var(--black);
+  padding: 20px 24px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+.lbl-item:hover { background: var(--off); color: var(--white); }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── PHRASES MARQUEE ── */
+.marquee-wrap {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+  padding: 0;
+  margin-top: 64px;
+}
+.marquee-wrap::before,
+.marquee-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 100px;
+  z-index: 2;
+}
+.marquee-wrap::before { left: 0; background: linear-gradient(to right, var(--black), transparent); }
+.marquee-wrap::after { right: 0; background: linear-gradient(to left, var(--black), transparent); }
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+.phrase {
+  font-size: 15px;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--gray);
+  padding: 20px 48px;
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.phrase:hover { color: var(--white); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── MINDSET FOOTER ── */
+.mindset-section {
+  background: var(--off);
+  border-top: 1px solid var(--line);
+  padding: 100px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.mindset-bg {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(80px, 18vw, 240px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  color: rgba(255,255,255,0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+.mindset-box {
+  max-width: 680px;
+  position: relative;
+}
+.mindset-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mindset-label::before { content: ''; width: 24px; height: 1px; background: var(--red); display: block; }
+.mindset-text {
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--gray);
+}
+.mindset-text strong { color: var(--white); font-weight: 700; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--line);
+  padding: 32px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.f-logo {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.f-logo b { color: var(--red); }
+.f-copy { font-size: 11px; font-weight: 400; color: var(--gray-dim); }
+.f-tag { font-size: 11px; font-weight: 300; font-style: italic; color: var(--gray-dim); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.on { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero, .section, .mindset-section, footer { padding-left: 24px; padding-right: 24px; }
+  .hero-h1 { font-size: clamp(40px, 12vw, 80px); }
+  .hero-bottom { flex-direction: column; gap: 40px; }
+  .hero-stats { gap: 32px; }
+  .p-grid { grid-template-columns: 1fr 1fr; }
+  .err-grid { grid-template-columns: 1fr 1fr; }
+  .flow-row { grid-template-columns: 48px 1fr; }
+  .flow-row.span2 { grid-template-columns: 48px 1fr; }
+  .chat-grid { grid-template-columns: 1fr; }
+  .obj-row { grid-template-columns: 1fr; }
+  .tone-cols { grid-template-columns: 1fr; }
+  .lbl-grid { grid-template-columns: 1fr 1fr; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+  .fu-item { grid-template-columns: 80px 1fr; }
+  .fu-content { padding: 28px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">ZEN<b>ITH</b></div>
+  <ul class="nav-links">
+    <li><a href="#principios">Princípios</a></li>
+    <li><a href="#fluxo">Fluxo</a></li>
+    <li><a href="#scripts">Scripts</a></li>
+    <li><a href="#objecoes">Objeções</a></li>
+    <li><a href="#followup">Follow-up</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-tag">Playbook Interno · Atendimento Apple</div>
+    <h1 class="hero-h1">
+      <div class="line"><span>Atendimento</span></div>
+      <div class="line"><span>é venda.</span></div>
+      <div class="line"><span>Sempre.</span></div>
+    </h1>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      No nicho Apple, quem chega pelo anúncio já quer comprar.<br>
+      O que define se fecha <strong>é o atendimento</strong> — a velocidade, o tom, a condução.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-n">40<em>+</em></div>
+        <div class="stat-l">Scripts prontos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">7</div>
+        <div class="stat-l">Etapas do fluxo</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">14</div>
+        <div class="stat-l">Dias de follow-up</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="section" id="principios">
+  <div class="s-tag reveal">01 — Fundamentos</div>
+  <h2 class="s-title reveal">5 Sensações<br>inegociáveis</h2>
+  <p class="s-sub reveal">Todo atendimento precisa transmitir estas cinco sensações — nessa ordem.</p>
+
+  <div class="p-grid reveal">
+    <div class="p-card">
+      <div class="p-n">01</div>
+      <div class="p-name">Rapidez</div>
+      <p class="p-text">Se demorou, perdeu força. Lead quente esfria em minutos.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-n">02</div>
+      <div class="p-name">Segurança</div>
+      <p class="p-text">Credibilidade antes do preço. O cliente precisa confiar primeiro.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-n">03</div>
+      <div class="p-name">Clareza</div>
+      <p class="p-text">Sem rodeios. Cada mensagem com propósito claro e direto.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-n">04</div>
+      <div class="p-name">Direção</div>
+      <p class="p-text">Quem conduz a conversa, conduz a decisão. Nunca espere o cliente puxar.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-n">05</div>
+      <div class="p-name">Desejo</div>
+      <p class="p-text">Não basta informar. O cliente precisa sentir que está perto de uma boa compra.</p>
+    </div>
+  </div>
+
+  <div class="err-wrap reveal">
+    <div class="err-label">Erros que matam a venda</div>
+    <div class="err-grid">
+      <div class="err-item">Responder seco</div>
+      <div class="err-item">Mandar só o preço</div>
+      <div class="err-item">Não qualificar</div>
+      <div class="err-item">Não quebrar objeção</div>
+      <div class="err-item">Sumir após 1ª conversa</div>
+      <div class="err-item">Parecer desesperado</div>
+      <div class="err-item">Tom robótico</div>
+      <div class="err-item">Não conduzir fechamento</div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section" id="fluxo">
+  <div class="s-tag reveal">02 — Estrutura</div>
+  <h2 class="s-title reveal">O fluxo oficial</h2>
+  <p class="s-sub reveal">Sete etapas. Nessa ordem. Sem pular nenhuma.</p>
+
+  <div class="flow-table reveal">
+    <div class="flow-row">
+      <div class="flow-idx">01</div>
+      <div class="flow-cell">
+        <div class="flow-cell-title">Abertura</div>
+        <p class="flow-cell-text">Acolha com energia, mostre agilidade e puxe a conversa pra frente. Nunca espere o cliente conduzir.</p>
+        <span class="flow-badge">&lt; 2 minutos</span>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-cell-title">Conexão</div>
+        <p class="flow-cell-text">Crie rapport. Pareça humano e consultivo. Confiança vem antes de qualquer oferta.</p>
+        <span class="flow-badge">Prioridade: confiança</span>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-idx">02</div>
+      <div class="flow-cell">
+        <div class="flow-cell-title">Qualificação</div>
+        <p class="flow-cell-text">Entenda o cenário antes de oferecer. Modelo, uso, forma de pagamento, novo ou seminovo.</p>
+        <span class="flow-badge">Nunca pule esta etapa</span>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-cell-title">Recomendação</div>
+        <p class="flow-cell-text">Produto + valorização + segurança + convite para avançar. Preço sempre com contexto.</p>
+        <span class="flow-badge">Produto + Valor + Segurança</span>
+      </div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-idx">03</div>
+      <div class="flow-cell">
+        <div class="flow-cell-title">Quebra de Objeção</div>
+        <p class="flow-cell-text">Objeção é sinal de interesse. Responda com calma, reposicione o valor. Conduza — nunca discuta.</p>
+        <span class="flow-badge">Objeção = oportunidade</span>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-cell-title">Fechamento</div>
+        <p class="flow-cell-text">Conduza para a decisão. Sem pressão excessiva, sem fraqueza. Deixe claro o próximo passo.</p>
+        <span class="flow-badge">Direto, não agressivo</span>
+      </div>
+    </div>
+    <div class="flow-row span2">
+      <div class="flow-idx">+</div>
+      <div class="flow-cell">
+        <div class="flow-cell-title">Follow-up — Onde mora a venda</div>
+        <p class="flow-cell-text">A maioria dos leads não fecha no primeiro contato. Follow-up não é insistência — é continuação profissional. Cada retomada precisa de contexto e uma razão clara para o cliente responder. Cadência: <strong>D0 → D1 → D3 → D5 → D7 → D10 → D14</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section class="section scripts-section" id="scripts">
+  <div class="s-tag reveal">03 — Scripts</div>
+  <h2 class="s-title reveal">Como soa<br>na prática</h2>
+  <p class="s-sub reveal">Modelos prontos no formato real de conversa. Copie, adapte o mínimo e envie.</p>
+
+  <div class="tab-row reveal">
+    <button class="tab-btn on" onclick="swTab(this,'ab')">Abertura</button>
+    <button class="tab-btn" onclick="swTab(this,'qual')">Qualificação</button>
+    <button class="tab-btn" onclick="swTab(this,'prod')">Produto</button>
+    <button class="tab-btn" onclick="swTab(this,'preco')">Preço</button>
+    <button class="tab-btn" onclick="swTab(this,'fecha')">Fechamento</button>
+  </div>
+
+  <!-- ABERTURA -->
+  <div id="pane-ab" class="tab-pane on">
+    <div class="chat-grid">
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">L</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — Instagram</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Oi, vi o anúncio do iPhone, tem disponível?</div><div class="msg-time">14:32</div></div>
+            <div class="msg us"><div class="bubble">Fala! Tudo certo? Seja bem-vindo(a) 👊<br>Tem sim! Me diz qual modelo tu tá buscando que eu já vejo a disponibilidade certinha pra ti.</div><div class="msg-time">14:32 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Abertura padrão — leve, humano, já puxa intenção.</p>
+      </div>
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">M</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — WhatsApp</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Boa tarde, quero saber sobre o MacBook</div><div class="msg-time">16:10</div></div>
+            <div class="msg us"><div class="bubble">Boa tarde! Vai ser um prazer te ajudar ✨<br>Me conta: tu busca mais pra estudo, trabalho ou edição de vídeo/foto?</div><div class="msg-time">16:10 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Abertura premium — tom refinado, já qualifica na abertura.</p>
+      </div>
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">A</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — via Anúncio</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Vi o anúncio do 15 Pro Max</div><div class="msg-time">10:05</div></div>
+            <div class="msg us"><div class="bubble">Opa, tudo bem? Vi que tu veio pelo anúncio do 15 Pro Max 👊<br>Tenho os detalhes certinhos aqui. Tu quer esse modelo mesmo ou prefere que eu mostre opções parecidas também?</div><div class="msg-time">10:05 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Conexão direta com o anúncio — abre margem consultiva.</p>
+      </div>
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">R</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — WhatsApp</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Olá, seminovo tem?</div><div class="msg-time">09:22</div></div>
+            <div class="msg us"><div class="bubble">Opa! Tem sim, e temos ótimas opções.<br>Me diz qual modelo tu está buscando — te mostro o que temos disponível agora e as condições certinhas.</div><div class="msg-time">09:22 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Abertura para seminovo — confirma disponibilidade e já conduz.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUALIFICAÇÃO -->
+  <div id="pane-qual" class="tab-pane">
+    <div class="chat-grid">
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">C</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — Instagram</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Quero um iPhone bom</div><div class="msg-time">11:40</div></div>
+            <div class="msg us"><div class="bubble">Perfeito! Me diz uma coisa: tu já tem um modelo em mente ou quer que eu te ajude a encontrar a melhor opção pro teu uso?</div><div class="msg-time">11:40 ✓✓</div></div>
+            <div class="msg them"><div class="bubble">Não sei bem ainda</div><div class="msg-time">11:41</div></div>
+            <div class="msg us"><div class="bubble">Tranquilo! Teu foco é mais câmera, desempenho, bateria ou custo-benefício?</div><div class="msg-time">11:41 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Qualificação leve — duas perguntas, abre o perfil do lead.</p>
+      </div>
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">F</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — WhatsApp</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Quero um MacBook</div><div class="msg-time">15:20</div></div>
+            <div class="msg us"><div class="bubble">Boa escolha! Antes de te recomendar o modelo certo: vai ser mais pra estudo, trabalho do dia a dia ou edição pesada de vídeo/foto?</div><div class="msg-time">15:20 ✓✓</div></div>
+            <div class="msg them"><div class="bubble">Trabalho mesmo, uso corporativo</div><div class="msg-time">15:21</div></div>
+            <div class="msg us"><div class="bubble">Entendi. Tem preferência por leveza/mobilidade ou precisa de mais performance?</div><div class="msg-time">15:21 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Qualificação MacBook — direciona pro modelo certo naturalmente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUTO -->
+  <div id="pane-prod" class="tab-pane">
+    <div class="chat-grid">
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">J</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — Instagram</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Quero o 15 Pro, câmera é o principal</div><div class="msg-time">13:05</div></div>
+            <div class="msg us"><div class="bubble">Perfeito, ótima escolha pra câmera 📸<br><br>Tenho o 15 Pro disponível. É o modelo mais procurado por quem quer fotografia e vídeo em outro nível — câmera pro com zoom ótico 5x, sistema de titânio.<br><br>Trabalhamos com aparelho lacrado, nota fiscal e garantia. Quer que eu te passe a condição?</div><div class="msg-time">13:05 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Apresentação direta — confirma, valoriza, passa segurança e convida.</p>
+      </div>
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">P</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — WhatsApp</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Uso bastante pra trabalho, reuniões e apresentações</div><div class="msg-time">09:55</div></div>
+            <div class="msg us"><div class="bubble">Pra esse uso, o MacBook Air M2 é a escolha mais inteligente pra ti.<br><br>Ele entrega desempenho excelente pra reuniões e apresentações, é leve pra carregar e tem bateria que dura o dia todo — sem tu pagar mais por algo que não vai usar.<br><br>Posso te passar os detalhes agora?</div><div class="msg-time">09:55 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Apresentação consultiva — mostra que ouviu e recomenda com argumento.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREÇO -->
+  <div id="pane-preco" class="tab-pane">
+    <div class="chat-grid">
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">T</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — Instagram</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Qual o valor do 15 Pro Max?</div><div class="msg-time">14:15</div></div>
+            <div class="msg us"><div class="bubble">Hoje está em R$ X à vista ou parcelo em até 12x.<br><br>É um dos modelos com maior saída aqui — câmera pro, tela maior, bateria top.<br><br>Tu prefere à vista ou parcelado?</div><div class="msg-time">14:15 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Preço com condução — nunca termina no valor, sempre pergunta pra continuar.</p>
+      </div>
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">V</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — WhatsApp</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Achei caro honestamente</div><div class="msg-time">17:30</div></div>
+            <div class="msg us"><div class="bubble">Eu entendo, Apple realmente tem um ticket mais alto.<br><br>O ponto é que o 15 Pro Max entrega muito em performance e câmera — e dura bem mais que outros. No longo prazo costuma ser a escolha que sai mais barata.<br><br>Dependendo da forma de pagamento consigo te mostrar a melhor condição. Como prefere pagar?</div><div class="msg-time">17:30 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Reposicionamento de valor — não se desculpa pelo preço, argumenta.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FECHAMENTO -->
+  <div id="pane-fecha" class="tab-pane">
+    <div class="chat-grid">
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">G</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — Instagram</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Acho que é esse mesmo</div><div class="msg-time">16:44</div></div>
+            <div class="msg us"><div class="bubble">Boa escolha! 🤝<br>Se quiser, já te passo o próximo passo pra reservar e garantir esse aqui pra ti.</div><div class="msg-time">16:44 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Fechamento direto — confirmação + próximo passo imediato.</p>
+      </div>
+      <div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">B</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">Lead — WhatsApp</div>
+              <div class="chat-header-status">online agora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them"><div class="bubble">Ainda estou em dúvida entre os dois</div><div class="msg-time">12:10</div></div>
+            <div class="msg us"><div class="bubble">Pelo que tu me falou do teu uso, eu seguiria com o 15 Pro.<br><br>Ele atende tudo que tu precisa sem pagar a mais pelo Max. Se quiser, já te passo a condição final e alinhamos.</div><div class="msg-time">12:10 ✓✓</div></div>
+          </div>
+        </div>
+        <p class="script-note-text">Fechamento consultivo — decide junto, como um especialista faria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIONS -->
+<section class="section" id="objecoes">
+  <div class="s-tag reveal">04 — Objeções</div>
+  <h2 class="s-title reveal">Toda objeção é<br>sinal de interesse</h2>
+  <p class="s-sub reveal">Quem objeta quer comprar — só ainda não se convenceu. Sua resposta decide se a venda avança ou morre.</p>
+
+  <div class="obj-list reveal">
+    <div class="obj-row">
+      <div class="obj-q"><div class="obj-label">Objeção</div><p class="obj-text">"É original?"</p></div>
+      <div class="obj-a"><p class="obj-a-text">Sim, trabalhamos com total transparência quanto à procedência. A ideia é justamente tu receber exatamente o que está esperando — com segurança e sem surpresa.</p></div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-q"><div class="obj-label">Objeção</div><p class="obj-text">"Tem garantia?"</p></div>
+      <div class="obj-a"><p class="obj-a-text">Tem sim. A gente sabe que nesse tipo de compra o cliente precisa de tranquilidade, não só de preço. Por isso garantia é parte essencial da nossa operação.</p></div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-q"><div class="obj-label">Objeção</div><p class="obj-text">"Vou pensar..."</p></div>
+      <div class="obj-a"><p class="obj-a-text">Claro, é uma compra importante. Pra eu te ajudar melhor: tu quer pensar pela questão do valor, comparar com outro modelo ou só analisar com mais calma?</p></div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-q"><div class="obj-label">Objeção</div><p class="obj-text">"Tô vendo em outras lojas"</p></div>
+      <div class="obj-a"><p class="obj-a-text">Faz total sentido comparar. Numa compra assim não é só preço — é procedência, suporte e tranquilidade pós-compra. Isso é onde a gente faz diferença.</p></div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-q"><div class="obj-label">Objeção</div><p class="obj-text">"Seminovo compensa?"</p></div>
+      <div class="obj-a"><p class="obj-a-text">Compensa sim quando é bem selecionado. Muita gente entra no mundo Apple economizando sem abrir mão de uma boa experiência. Os nossos passam por verificação antes.</p></div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-q"><div class="obj-label">Objeção</div><p class="obj-text">"Tá caro"</p></div>
+      <div class="obj-a"><p class="obj-a-text">Eu entendo. Apple tem um ticket mais alto mesmo. O importante é que tu pegue algo que faça sentido com segurança — preço baixo que vira problema custa muito mais caro no fim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLLOW-UP -->
+<section class="section fu-section" id="followup">
+  <div class="s-tag reveal">05 — Follow-up</div>
+  <h2 class="s-title reveal">A venda mora<br>no follow-up</h2>
+  <p class="s-sub reveal">Follow-up não é insistência. É continuação profissional. Nunca mande um "oi" solto — sempre com contexto.</p>
+
+  <div class="fu-grid reveal">
+    <div class="fu-item">
+      <div class="fu-day"><div class="fu-day-n">D0</div><div class="fu-day-l">Mesmo dia</div></div>
+      <div class="fu-content">
+        <div class="fu-inner">
+          <div class="fu-scenario">Lead esfriou no mesmo dia</div>
+          <div class="fu-chat">
+            <div class="msg us" style="max-width:90%"><div class="bubble">Opa! Passando aqui porque fiquei à disposição pra te ajudar com essa escolha. Se quiser, também posso te mostrar uma segunda opção pra comparar 👊</div><div class="msg-time" style="text-align:right">D0 ✓✓</div></div>
+          </div>
+          <p class="fu-tip">Retome enquanto ainda está fresco. Ofereça algo novo — uma segunda opção.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fu-item">
+      <div class="fu-day"><div class="fu-day-n">D1</div><div class="fu-day-l">1 dia depois</div></div>
+      <div class="fu-content">
+        <div class="fu-inner">
+          <div class="fu-scenario">Lead não respondeu</div>
+          <div class="fu-chat">
+            <div class="msg us" style="max-width:90%"><div class="bubble">Fala! Tudo certo? Tô retomando nossa conversa porque vi que tu tinha interesse no iPhone. Se ainda estiver avaliando, posso te ajudar a decidir de forma bem prática.</div><div class="msg-time" style="text-align:right">D1 ✓✓</div></div>
+          </div>
+          <p class="fu-tip">Reconecte com contexto. Nunca mande um "oi" solto.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fu-item">
+      <div class="fu-day"><div class="fu-day-n">D3</div><div class="fu-day-l">3 dias depois</div></div>
+      <div class="fu-content">
+        <div class="fu-inner">
+          <div class="fu-scenario">Criar urgência</div>
+          <div class="fu-chat">
+            <div class="msg us" style="max-width:90%"><div class="bubble">Fala! Passando porque esse modelo costuma girar bem, e como tu tinha me chamado, preferi te avisar enquanto ainda tenho disponível.</div><div class="msg-time" style="text-align:right">D3 ✓✓</div></div>
+          </div>
+          <p class="fu-tip">Escassez leve. Cria urgência sem mentir.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fu-item">
+      <div class="fu-day"><div class="fu-day-n">D5</div><div class="fu-day-l">5 dias depois</div></div>
+      <div class="fu-content">
+        <div class="fu-inner">
+          <div class="fu-scenario">Prova social</div>
+          <div class="fu-chat">
+            <div class="msg us" style="max-width:90%"><div class="bubble">Opa! Saiu mais uma entrega desse modelo hoje e lembrei da tua procura. Se ainda estiver pensando, posso te ajudar a ver se ainda faz sentido pra ti.</div><div class="msg-time" style="text-align:right">D5 ✓✓</div></div>
+          </div>
+          <p class="fu-tip">Prova de movimento e saída do produto. FOMO natural.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fu-item">
+      <div class="fu-day"><div class="fu-day-n">D7</div><div class="fu-day-l">7 dias depois</div></div>
+      <div class="fu-content">
+        <div class="fu-inner">
+          <div class="fu-scenario">Reabertura suave</div>
+          <div class="fu-chat">
+            <div class="msg us" style="max-width:90%"><div class="bubble">Fala! Como essa compra costuma exigir análise, só quis reabrir aqui pra ver se ainda faz sentido ou se quer que eu te mostre outras opções.</div><div class="msg-time" style="text-align:right">D7 ✓✓</div></div>
+          </div>
+          <p class="fu-tip">Valida a demora. Reabre sem pressão.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fu-item">
+      <div class="fu-day"><div class="fu-day-n">D14</div><div class="fu-day-l">Último</div></div>
+      <div class="fu-content">
+        <div class="fu-inner">
+          <div class="fu-scenario">Encerramento elegante</div>
+          <div class="fu-chat">
+            <div class="msg us" style="max-width:90%"><div class="bubble">Fala! Vou encerrar por aqui pra não te incomodar, mas deixo aberto: se tu ainda quiser teu iPhone com segurança e uma boa condição, é só me chamar. Com prazer.</div><div class="msg-time" style="text-align:right">D14 ✓✓</div></div>
+          </div>
+          <p class="fu-tip">Porta aberta. Preserva a relação para o futuro.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TONE -->
+<section class="section" id="tom">
+  <div class="s-tag reveal">06 — Tom de voz</div>
+  <h2 class="s-title reveal">Sone assim.<br>Não assim.</h2>
+  <p class="s-sub reveal">Humano, seguro, consultivo. Premium sem ser engessado. Próximo sem ser informal demais.</p>
+
+  <div class="tone-cols reveal">
+    <div class="tone-col yes-col">
+      <div class="tone-col-head yes">✓ Use sempre</div>
+      <div class="tone-items">
+        <div class="tone-item"><span class="t-ico">✓</span><span>"Perfeito" — aceitação positiva</span></div>
+        <div class="tone-item"><span class="t-ico">✓</span><span>"Boa" — validação rápida</span></div>
+        <div class="tone-item"><span class="t-ico">✓</span><span>"Faz sentido" — empatia</span></div>
+        <div class="tone-item"><span class="t-ico">✓</span><span>"Consigo te ajudar" — proatividade</span></div>
+        <div class="tone-item"><span class="t-ico">✓</span><span>"Me diz" — convite consultivo</span></div>
+        <div class="tone-item"><span class="t-ico">✓</span><span>"Se quiser" — sem pressão</span></div>
+        <div class="tone-item"><span class="t-ico">✓</span><span>"Pelo que tu me falou..." — mostra que ouviu</span></div>
+        <div class="tone-item"><span class="t-ico">✓</span><span>"A ideia é te ajudar a comprar certo" — propósito</span></div>
+      </div>
+    </div>
+    <div class="tone-col no-col">
+      <div class="tone-col-head no">✕ Evite sempre</div>
+      <div class="tone-items">
+        <div class="tone-item"><span class="t-ico">✕</span><span>"Amigo, tenho sim" — informal demais</span></div>
+        <div class="tone-item"><span class="t-ico">✕</span><span>"Olá prezado cliente" — robótico</span></div>
+        <div class="tone-item"><span class="t-ico">✕</span><span>"Segue tabela" — sem personalização</span></div>
+        <div class="tone-item"><span class="t-ico">✕</span><span>"Valor X" — preço sem contexto</span></div>
+        <div class="tone-item"><span class="t-ico">✕</span><span>"Me avise qualquer coisa" — sem direção</span></div>
+        <div class="tone-item"><span class="t-ico">✕</span><span>"Oi" solto no follow-up — sem contexto</span></div>
+        <div class="tone-item"><span class="t-ico">✕</span><span>Resposta só com preço — sem valor</span></div>
+        <div class="tone-item"><span class="t-ico">✕</span><span>"Promoção imperdível" — padrão de massa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LABELS -->
+<section class="section" style="background:var(--off);" id="crm">
+  <div class="s-tag reveal">07 — CRM</div>
+  <h2 class="s-title reveal">Etiquetas<br>do pipeline</h2>
+  <p class="s-sub reveal">Marque cada lead corretamente. Isso alimenta follow-up, remarketing e leitura de gargalo.</p>
+
+  <div class="lbl-grid reveal">
+    <div class="lbl-item"><div class="dot" style="background:#4CAF50"></div>Novo lead</div>
+    <div class="lbl-item"><div class="dot" style="background:var(--red)"></div>Quer iPhone</div>
+    <div class="lbl-item"><div class="dot" style="background:var(--red)"></div>Quer MacBook</div>
+    <div class="lbl-item"><div class="dot" style="background:var(--red)"></div>Quer iPad</div>
+    <div class="lbl-item"><div class="dot" style="background:#666"></div>Quer Seminovo</div>
+    <div class="lbl-item"><div class="dot" style="background:#666"></div>Novo / Lacrado</div>
+    <div class="lbl-item"><div class="dot" style="background:#E8A050"></div>Lead Quente</div>
+    <div class="lbl-item"><div class="dot" style="background:#6A9FE8"></div>Lead Comparando</div>
+    <div class="lbl-item"><div class="dot" style="background:#C97A7A"></div>Falta Orçamento</div>
+    <div class="lbl-item"><div class="dot" style="background:#666"></div>Vai Pensar</div>
+    <div class="lbl-item"><div class="dot" style="background:#6A9FE8"></div>Aguardando Retorno</div>
+    <div class="lbl-item"><div class="dot" style="background:#E8D050"></div>Aguardando Pgto</div>
+    <div class="lbl-item"><div class="dot" style="background:#4CAF50"></div>Fechado ✓</div>
+    <div class="lbl-item"><div class="dot" style="background:var(--red)"></div>Perdido</div>
+  </div>
+</section>
+
+<!-- PHRASES -->
+<section class="section" id="frases">
+  <div class="s-tag reveal">08 — Frases</div>
+  <h2 class="s-title reveal">Linhas que<br>fecham vendas</h2>
+
+  <div class="marquee-wrap reveal">
+    <div class="marquee-inner">
+      <div class="phrase">"Pelo que tu me falou, essa é a opção que mais faz sentido pra ti."</div>
+      <div class="phrase">"O importante não é só o preço — é tu fazer uma compra segura."</div>
+      <div class="phrase">"Posso te ajudar a decidir de forma bem prática."</div>
+      <div class="phrase">"Se tua dúvida for entre modelos, eu consigo clarear isso rapidinho."</div>
+      <div class="phrase">"A ideia é te ajudar a comprar certo, não te vender qualquer coisa."</div>
+      <div class="phrase">"Essa opção entrega muito e evita tu gastar errado."</div>
+      <div class="phrase">"Se quiser, eu já deixo isso bem encaminhado pra ti."</div>
+      <div class="phrase">"Pelo que tu me falou, essa é a opção que mais faz sentido pra ti."</div>
+      <div class="phrase">"O importante não é só o preço — é tu fazer uma compra segura."</div>
+      <div class="phrase">"Posso te ajudar a decidir de forma bem prática."</div>
+      <div class="phrase">"Se tua dúvida for entre modelos, eu consigo clarear isso rapidinho."</div>
+      <div class="phrase">"A ideia é te ajudar a comprar certo, não te vender qualquer coisa."</div>
+      <div class="phrase">"Essa opção entrega muito e evita tu gastar errado."</div>
+      <div class="phrase">"Se quiser, eu já deixo isso bem encaminhado pra ti."</div>
+    </div>
+  </div>
+</section>
+
+<!-- MINDSET -->
+<section class="mindset-section">
+  <div class="mindset-bg">ZENITH</div>
+  <div class="mindset-box reveal">
+    <div class="mindset-label">Mentalidade final</div>
+    <p class="mindset-text">
+      O atendimento ideal no nicho Apple não parece venda.<br>
+      Parece <strong>uma consultoria rápida de compra.</strong><br><br>
+      O cliente sai sentindo: fui entendido, me passaram segurança,<br>
+      <strong>quero fechar com essa loja.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">ZEN<b>ITH</b></div>
+  <div class="f-copy">Manual de Atendimento Apple · 2025</div>
+  <div class="f-tag">No nicho Apple, atendimento é venda.</div>
+</footer>
+
+<script>
+// Nav stuck
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 60));
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('on'), i * 60);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Tabs
+function swTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('pane-' + id).classList.add('on');
+}
+</script>
+</body>
+</html>
